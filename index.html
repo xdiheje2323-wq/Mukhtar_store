@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>متجر مختار | بيع وشراء حسابات ببجي • تيك توك • انستكرام</title>
+    
+    <!-- تحميل خط Tajawal العربي الفاخر من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind المخصصة للألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0d0618',
+                        royalPurple: '#1c0b2e',
+                        goldLight: '#f3e5ab',
+                        goldMain: '#d4af37',
+                        goldDark: '#b8860b',
+                        lavenderSoft: '#e8dff5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات مخصصة لضمان الثبات الكامل، الخلفية الغامضة، والتدرجات الذهبية -->
+    <style>
+        html, body {
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* منع التمرير نهائياً */
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 50% 40%, #24103a 0%, #160924 45%, #0d0618 100%);
+            color: #e8dff5;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* نسيج هندسي فاخر وخفيف جداً في الخلفية يعطي عمقاً وغموضاً */
+        .luxury-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                linear-gradient(45deg, transparent 48%, rgba(212, 175, 55, 0.03) 49%, rgba(212, 175, 55, 0.03) 51%, transparent 52%);
+            background-size: 32px 32px, 64px 64px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* إطار ذهبي خارجي رفيع يحيط بالشاشة */
+        .viewport-frame {
+            position: fixed;
+            inset: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* تدرج ذهبي معدني للنصوص */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 45%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* بطاقة زجاجية غامقة (Obsidian Glass) */
+        .obsidian-card {
+            background: linear-gradient(180deg, rgba(28, 11, 46, 0.82) 0%, rgba(13, 6, 24, 0.92) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(243, 229, 171, 0.25),
+                0 0 35px rgba(212, 175, 55, 0.08);
+        }
+
+        /* الزر الأساسي (ذهبي معدني) */
+        .btn-gold-primary {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b8860b 100%);
+            color: #140822;
+            border: 1px solid rgba(243, 229, 171, 0.6);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+            transition: opacity 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gold-primary:hover {
+            opacity: 0.94;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.38);
+        }
+
+        /* الزر الثانوي (بنفسجي داكن بإطار ذهبي) */
+        .btn-purple-secondary {
+            background: rgba(20, 8, 34, 0.85);
+            color: #f3e5ab;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-purple-secondary:hover {
+            background: rgba(42, 16, 68, 0.9);
+            border-color: #f3e5ab;
+        }
+
+        /* فاصل ذهبي رفيع متدرج */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-5 sm:p-8">
+
+    <!-- طبقة النسيج الهندسي الخلفي -->
+    <div class="luxury-pattern"></div>
+
+    <!-- الإطار الذهبي الرفيع للشاشة -->
+    <div class="viewport-frame hidden sm:block"></div>
+
+    <!-- الحاوية الرئيسية الثابتة في المنتصف -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+        <div class="obsidian-card rounded-3xl px-6 py-7 sm:px-9 sm:py-9 text-center flex flex-col items-center">
+            
+            <!-- 1. الشعار العلوي (تاج/جوهرة ذهبية ملكية) -->
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-[#2a1242] to-[#120720] border border-[#d4af37]/60 flex items-center justify-center shadow-lg mb-4">
+                <svg class="w-9 h-9 sm:w-11 sm:h-11 text-[#f3e5ab]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="crownGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f3e5ab"/>
+                            <stop offset="50%" stop-color="#d4af37"/>
+                            <stop offset="100%" stop-color="#b8860b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- تاج ملكي فاخر -->
+                    <path d="M10 44L14 20L25 31L32 14L39 31L50 20L54 44H10Z" stroke="url(#crownGold)" stroke-width="3" stroke-linejoin="round" fill="rgba(212,175,55,0.12)"/>
+                    <path d="M12 50H52" stroke="url(#crownGold)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="32" cy="11" r="2.5" fill="url(#crownGold)"/>
+                    <circle cx="13" cy="17" r="2" fill="url(#crownGold)"/>
+                    <circle cx="51" cy="17" r="2" fill="url(#crownGold)"/>
+                    <path d="M32 30L36 36L32 41L28 36L32 30Z" fill="url(#crownGold)"/>
+                </svg>
+            </div>
+
+            <!-- 2. العنوان الرئيسي -->
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-wide text-gold-gradient mb-2">
+                متجر مختار
+            </h1>
+
+            <!-- 3. العنوان الفرعي -->
+            <p class="text-sm sm:text-base font-medium text-lavenderSoft/90 mb-4 leading-relaxed">
+                بيع وشراء حسابات ببجي • تيك توك • انستكرام
+            </p>
+
+            <!-- شارات الأيقونات المصغرة (ببجي • تيك توك • انستكرام) -->
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <!-- شارة ببجي (هدف / درع تكتيكي) -->
+                <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1a0b2b] border border-[#d4af37]/35 text-[11px] sm:text-xs text-[#f3e5ab]">
+                    <svg class="w-3.5 h-3.5 text-[#d4af37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <line x1="12" y1="3" x2="12" y2="7"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                        <line x1="3" y1="12" x2="7" y2="12"/>
+                        <line x1="17" y1="12" x2="21" y2="12"/>
+                    </svg>
+                    <span>ببجي</span>
+                </div>
+
+                <!-- شارة تيك توك -->
+                <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1a0b2b] border border-[#d4af37]/35 text-[11px] sm:text-xs text-[#f3e5ab]">
+                    <svg class="w-3.5 h-3.5 text-[#d4af37]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                    <span>تيك توك</span>
+                </div>
+
+                <!-- شارة انستكرام -->
+                <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1a0b2b] border border-[#d4af37]/35 text-[11px] sm:text-xs text-[#f3e5ab]">
+                    <svg class="w-3.5 h-3.5 text-[#d4af37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    <span>انستكرام</span>
+                </div>
+            </div>
+
+            <!-- 4. عبارة الثقة -->
+            <div class="w-full gold-divider mb-3.5"></div>
+            <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#f3e5ab]/90 mb-6">
+                ثقة • أمان • تعامل فوري
+            </p>
+
+            <!-- 5. الأزرار الرئيسية (روابط رسمية تفتح في تبويب جديد) -->
+            <div class="w-full flex flex-col gap-3.5">
+                
+                <!-- الزر الأساسي: قناة الواتساب -->
+                <a href="https://whatsapp.com/channel/0029Vb9pXw20wak0DKdnKs1j"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-gold-primary w-full rounded-2xl px-5 py-3.5 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3.5">
+                        <!-- أيقونة واتساب -->
+                        <div class="w-10 h-10 rounded-xl bg-[#140822]/15 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-[#140822]" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.89a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.9 9.85zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-base sm:text-lg font-extrabold leading-tight">متجر مختار أساسي</span>
+                            <span class="text-xs font-medium opacity-80">قناة الواتساب الرسمية</span>
+                        </div>
+                    </div>
+                    <!-- سهم يسار (RTL) -->
+                    <svg class="w-5 h-5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </a>
+
+                <!-- الزر الثانوي: الموقع المحلي على خرائط جوجل -->
+                <a href="https://maps.app.goo.gl/zfoSqUiGMudoSqwF8?g_st=ac"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-purple-secondary w-full rounded-2xl px-5 py-3.5 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3.5">
+                        <!-- أيقونة الموقع -->
+                        <div class="w-10 h-10 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-[#f3e5ab]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-base sm:text-lg font-bold leading-tight text-[#f3e5ab]">موقع محلي مختار فون</span>
+                            <span class="text-xs font-medium text-lavenderSoft/75">الموقع على خرائط جوجل</span>
+                        </div>
+                    </div>
+                    <!-- سهم يسار (RTL) -->
+                    <svg class="w-5 h-5 shrink-0 text-[#d4af37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- 6. التذييل المصغر داخل البطاقة -->
+            <footer class="mt-7 pt-4 w-full border-t border-[#d4af37]/20">
+                <p class="text-[11px] sm:text-xs text-lavenderSoft/60 font-medium">
+                    جميع الحقوق محفوظة © متجر مختار
+                </p>
+            </footer>
+
+        </div>
+    </main>
+
+</body>
+</html>
